@@ -186,7 +186,7 @@ Juntar tudo em um produto.
 
 ## Créditos
 
-Estrutura baseada no roadmap de Neo Kim. A etapa 00 veio de um comentário no post original.
+Estrutura baseada no roadmap de [Neo Kim](https://x.com/systemdesignone). A etapa 00 veio de um comentário no post original.
 
 Achou uma fonte melhor ou em português? Abra um PR.
 
