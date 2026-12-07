@@ -107,7 +107,7 @@ O que você coloca na janela decide o que sai dela.
 
 - [Engenharia de prompt, documentação da Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
 - [Effective context engineering for AI agents, da Anthropic](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
-- [Structured Outputs, documentação da OpenAI](https://platform.openai.com/docs/guides/structured-outputs)
+- [Structured Outputs, documentação da OpenAI](https://developers.openai.com/api/docs/guides/structured-outputs)
 - [Outlines, biblioteca de decodificação restrita](https://github.com/dottxt-ai/outlines)
 
 ## 03. Representações
@@ -125,7 +125,7 @@ Buscar o trecho certo antes de pedir a resposta.
 
 - [Contextual Retrieval, da Anthropic](https://www.anthropic.com/news/contextual-retrieval)
 - [GraphRAG, da Microsoft](https://microsoft.github.io/graphrag/)
-- [Documentação do LlamaIndex](https://docs.llamaindex.ai/)
+- [Documentação do LlamaIndex](https://developers.llamaindex.ai/python/framework/)
 - [What we learned from a year of building with LLMs](https://applied-llms.org/)
 
 ## 05. Ferramentas e agentes
@@ -171,7 +171,7 @@ Quando o prompt não basta, mexer no modelo.
 - [LoRA, o artigo original](https://arxiv.org/abs/2106.09685)
 - [QLoRA, o artigo original](https://arxiv.org/abs/2305.14314)
 - [Distilling the Knowledge in a Neural Network](https://arxiv.org/abs/1503.02531)
-- [Documentação do Unsloth](https://docs.unsloth.ai/)
+- [Documentação do Unsloth](https://unsloth.ai/docs)
 
 ## 10. Avançado
 
