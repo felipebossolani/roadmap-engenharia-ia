@@ -145,6 +145,6 @@ Estrutura baseada no roadmap de [Neo Kim](https://x.com/systemdesignone). A etap
 
 A imagem é gerada a partir de [`roadmap/roadmap.html`](roadmap/roadmap.html). Para regerar: `./roadmap/render.sh`.
 
-Achou uma fonte melhor ou em português? Abra um PR.
+Achou uma fonte melhor ou em português? Abra um PR seguindo o [CONTRIBUTING](CONTRIBUTING.md).
 
 Conteúdo sob licença CC BY 4.0.
