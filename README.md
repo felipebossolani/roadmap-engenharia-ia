@@ -8,14 +8,24 @@ São 11 etapas, da base de backend até arquitetura de produto. Cada etapa tem o
 
 Fontes marcadas com 🇧🇷 têm versão em português.
 
+Os tópicos da base apontam para as etapas onde voltam a aparecer (**Conecta com**), e as etapas apontam de volta para a base (**Base em 00**).
+
 ```
 Roadmap de Engenharia de IA
 │
-├── 00. Fundamentos de backend
-│   ├── HTTP e APIs
-│   ├── Bancos de dados
-│   ├── Filas e processamento assíncrono
-│   └── Design de sistemas
+├── 00. Fundamentos de engenharia
+│   ├── Backend
+│   │   ├── HTTP e APIs
+│   │   ├── Bancos de dados
+│   │   ├── Filas e processamento assíncrono
+│   │   ├── Resiliência
+│   │   ├── Cache
+│   │   ├── Observabilidade
+│   │   └── Design de sistemas
+│   └── Frontend
+│       ├── Streaming na interface
+│       ├── UX de latência e incerteza
+│       └── Feedback e controle do usuário
 │
 ├── 01. Fundamentos de LLM
 │   ├── Transformers e atenção
@@ -83,14 +93,120 @@ Roadmap de Engenharia de IA
 
 ---
 
-## 00. Fundamentos de backend
+## 00. Fundamentos de engenharia
 
-Feature de IA cai em produção pelos mesmos motivos que qualquer outra: timeout, fila entupida, banco lento. Antes do modelo, a base.
+Feature de IA cai em produção pelos mesmos motivos que qualquer outra: timeout, fila entupida, banco lento. E o usuário desiste pelos mesmos motivos: tela parada, erro mudo. Antes do modelo, a base.
+
+No frontend, só o que muda por causa de IA. Framework de UI é outro roadmap.
+
+### Backend
+
+#### HTTP e APIs
+
+Toda chamada de modelo é uma chamada HTTP, e resposta de LLM chega em streaming. Retry sem idempotência duplica cobrança e ação.
 
 - [MDN: Visão geral do HTTP](https://developer.mozilla.org/pt-BR/docs/Web/HTTP) 🇧🇷
+- [Usando eventos enviados pelo servidor (SSE), MDN](https://developer.mozilla.org/pt-BR/docs/Web/API/Server-sent_events/Using_server-sent_events) 🇧🇷
+- [Designing robust and predictable APIs with idempotency, da Stripe](https://stripe.com/blog/idempotency)
+- [Microsoft REST API Guidelines](https://github.com/microsoft/api-guidelines)
+
+**Conecta com:** [02. Saída estruturada](#02-prompt-e-contexto) · [05. Chamada de ferramentas](#05-ferramentas-e-agentes)
+
+#### Bancos de dados
+
+Histórico de conversa, memória de agente e vetores moram em banco. Índice errado aparece como latência do "modelo".
+
+- [Use The Index, Luke, de Markus Winand](https://use-the-index-luke.com/)
+- [PostgreSQL Exercises](https://pgexercises.com/)
+- [Intro to Database Systems, CMU 15-445](https://15445.courses.cs.cmu.edu/)
+
+**Conecta com:** [03. Bancos vetoriais](#03-representações) · [05. Memória e estado do agente](#05-ferramentas-e-agentes)
+
+#### Filas e processamento assíncrono
+
+Chamada de LLM leva segundos e falha com frequência. Ingestão de documentos e agentes longos não cabem num request síncrono.
+
+- [Avoiding insurmountable queue backlogs, AWS Builders' Library](https://builder.aws.com/content/3EuRcgkTP1MI0c7zM8W6HL3WIqA/avoiding-insurmountable-queue-backlogs)
+- [Understanding Temporal: durable execution](https://docs.temporal.io/evaluate/understanding-temporal)
+- [Tutoriais do RabbitMQ](https://www.rabbitmq.com/tutorials)
+- [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/)
+
+**Conecta com:** [04. Ingestão para RAG](#04-rag) · [05. Workflows agênticos](#05-ferramentas-e-agentes) · [08. Batching](#08-llmops-e-serving)
+
+#### Resiliência
+
+Provedor de modelo devolve 429 e 529 com frequência. Timeout, retry com jitter e circuit breaker decidem se a feature degrada ou cai.
+
+- [Timeouts, retries, and backoff with jitter, AWS Builders' Library](https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter)
+- [Exponential backoff and jitter, AWS Architecture Blog](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/)
+- [Addressing cascading failures, Google SRE Book](https://sre.google/sre-book/addressing-cascading-failures/)
+- [Circuit Breaker, de Martin Fowler](https://martinfowler.com/bliki/CircuitBreaker.html)
+
+**Conecta com:** [08. Escolha e roteamento de modelo](#08-llmops-e-serving)
+
+#### Cache
+
+Token é o custo que mais cresce. Cache certo corta custo e latência; cache errado serve resposta velha.
+
+- [Caching challenges and strategies, AWS Builders' Library](https://builder.aws.com/content/3K9TeXp6strMiJ4vhakpRD7BQWO/caching-challenges-and-strategies)
+- [Caching best practices, da AWS](https://aws.amazon.com/caching/best-practices/)
+- [Documentação do Redis](https://redis.io/docs/latest/)
+
+**Conecta com:** [08. Cache, latência e custo](#08-llmops-e-serving)
+
+#### Observabilidade
+
+Log, métrica e trace são a base de tracing de LLM. Sem isso, não dá para saber qual passo do agente errou.
+
+- [Introdução à observabilidade, OpenTelemetry](https://opentelemetry.io/pt/docs/concepts/observability-primer/) 🇧🇷
+- [Monitoring distributed systems, Google SRE Book](https://sre.google/sre-book/monitoring-distributed-systems/)
+- [Handling overload, Google SRE Book](https://sre.google/sre-book/handling-overload/)
+
+**Conecta com:** [06. Tracing e depuração](#06-avaliação) · [06. Métricas em produção](#06-avaliação)
+
+#### Design de sistemas
+
+O modelo é um componente lento, caro e não determinístico. O resto do sistema precisa ser desenhado em volta disso.
+
 - [The System Design Primer](https://github.com/donnemartin/system-design-primer)
 - [Designing Data-Intensive Applications, de Martin Kleppmann](https://dataintensive.net/)
-- [Documentação do PostgreSQL](https://www.postgresql.org/docs/)
+- [The System Design Newsletter, de Neo Kim](https://newsletter.systemdesign.one/)
+- [The Architecture of Open Source Applications](https://aosabook.org/en/)
+
+**Conecta com:** [10. Arquitetura de apps de IA](#10-avançado)
+
+### Frontend
+
+#### Streaming na interface
+
+Resposta de LLM chega aos pedaços. A interface precisa renderizar token a token, aceitar cancelamento e lidar com JSON incompleto.
+
+- [Best practices to render streamed LLM responses, do Chrome](https://developer.chrome.com/docs/ai/render-llm-responses)
+- [Using readable streams, MDN](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Using_readable_streams)
+- [AbortController, MDN](https://developer.mozilla.org/en-US/docs/Web/API/AbortController)
+- [AI SDK UI, da Vercel](https://ai-sdk.dev/docs/ai-sdk-ui/overview)
+
+**Conecta com:** [02. Saída estruturada](#02-prompt-e-contexto) · [HTTP e APIs](#http-e-apis)
+
+#### UX de latência e incerteza
+
+O modelo demora e erra. A interface mostra progresso, fontes e erro, em vez de fingir certeza.
+
+- [Response times: the 3 important limits, NN/g](https://www.nngroup.com/articles/response-times-3-important-limits/)
+- [Errors + Graceful Failure, People + AI Guidebook (Google PAIR)](https://pair.withgoogle.com/chapter/errors-failing/)
+- [Explainability + Trust, People + AI Guidebook (Google PAIR)](https://pair.withgoogle.com/chapter/explainability-trust/)
+- [The Shape of AI, padrões de UX para IA](https://www.shapeof.ai/)
+
+**Conecta com:** [04. Citação de fontes no RAG](#04-rag) · [08. Latência](#08-llmops-e-serving)
+
+#### Feedback e controle do usuário
+
+Polegar, edição e aprovação de ação são controle para o usuário e dado para o time. O dataset de eval começa aqui.
+
+- [Feedback + Control, People + AI Guidebook (Google PAIR)](https://pair.withgoogle.com/chapter/feedback-controls/)
+- [Guidelines for Human-AI Interaction, da Microsoft](https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/)
+
+**Conecta com:** [05. Humano no loop](#05-ferramentas-e-agentes) · [06. Datasets de teste](#06-avaliação)
 
 ## 01. Fundamentos de LLM
 
@@ -110,6 +226,8 @@ O que você coloca na janela decide o que sai dela.
 - [Structured Outputs, documentação da OpenAI](https://developers.openai.com/api/docs/guides/structured-outputs)
 - [Outlines, biblioteca de decodificação restrita](https://github.com/dottxt-ai/outlines)
 
+**Base em 00:** [HTTP e APIs](#http-e-apis) · [Streaming na interface](#streaming-na-interface)
+
 ## 03. Representações
 
 Como texto vira número, e como achar o vizinho mais parecido.
@@ -119,6 +237,8 @@ Como texto vira número, e como achar o vizinho mais parecido.
 - [pgvector: busca vetorial dentro do PostgreSQL](https://github.com/pgvector/pgvector)
 - [FAISS, da Meta](https://github.com/facebookresearch/faiss)
 
+**Base em 00:** [Bancos de dados](#bancos-de-dados)
+
 ## 04. RAG
 
 Buscar o trecho certo antes de pedir a resposta.
@@ -127,6 +247,8 @@ Buscar o trecho certo antes de pedir a resposta.
 - [GraphRAG, da Microsoft](https://microsoft.github.io/graphrag/)
 - [Documentação do LlamaIndex](https://developers.llamaindex.ai/python/framework/)
 - [What we learned from a year of building with LLMs](https://applied-llms.org/)
+
+**Base em 00:** [Filas e processamento assíncrono](#filas-e-processamento-assíncrono) · [UX de latência e incerteza](#ux-de-latência-e-incerteza)
 
 ## 05. Ferramentas e agentes
 
@@ -138,6 +260,8 @@ Do modelo que responde ao sistema que age.
 - [AI Agents for Beginners, da Microsoft](https://github.com/microsoft/ai-agents-for-beginners) 🇧🇷
 - [Agent Engineer, de Addy Osmani](https://addyosmani.com/agents/)
 
+**Base em 00:** [Filas e processamento assíncrono](#filas-e-processamento-assíncrono) · [Bancos de dados](#bancos-de-dados) · [Feedback e controle do usuário](#feedback-e-controle-do-usuário)
+
 ## 06. Avaliação
 
 Sem eval, toda mudança é chute.
@@ -145,6 +269,8 @@ Sem eval, toda mudança é chute.
 - [Your AI product needs evals, de Hamel Husain](https://hamel.dev/blog/posts/evals/)
 - [Task-specific LLM evals, de Eugene Yan](https://eugeneyan.com/writing/evals/)
 - [Convenções de GenAI do OpenTelemetry](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
+
+**Base em 00:** [Observabilidade](#observabilidade) · [Feedback e controle do usuário](#feedback-e-controle-do-usuário)
 
 ## 07. Segurança
 
@@ -162,6 +288,8 @@ Rodar barato, rápido e sem cair.
 - [Text Generation Inference, da Hugging Face](https://huggingface.co/docs/text-generation-inference)
 - [Patterns for building LLM-based systems, de Eugene Yan](https://eugeneyan.com/writing/llm-patterns/)
 - [Prompt caching, documentação da Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
+
+**Base em 00:** [Resiliência](#resiliência) · [Cache](#cache) · [Filas e processamento assíncrono](#filas-e-processamento-assíncrono)
 
 ## 09. Adaptação
 
@@ -182,11 +310,15 @@ Juntar tudo em um produto.
 - [Visão, documentação da Anthropic](https://platform.claude.com/docs/en/build-with-claude/vision)
 - [GraphAcademy, cursos gratuitos de grafos da Neo4j](https://graphacademy.neo4j.com/)
 
+**Base em 00:** [Design de sistemas](#design-de-sistemas)
+
 ---
 
 ## Créditos
 
 Estrutura baseada no roadmap de [Neo Kim](https://x.com/systemdesignone). A etapa 00 veio de um comentário no post original.
+
+A imagem é gerada a partir de [`roadmap/roadmap.html`](roadmap/roadmap.html). Para regerar: `./roadmap/render.sh`.
 
 Achou uma fonte melhor ou em português? Abra um PR.
 
