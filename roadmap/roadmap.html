@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Roadmap de Engenharia de IA</title>
+<style>
+  :root {
+    --bg: #f3f4f6;
+    --ink: #1c1d1f;
+    --muted: #5f6368;
+    --accent: #11524c;
+    --rule: #c9ccd1;
+    --serif: "Liberation Serif", "Times New Roman", Times, serif;
+    --mono: "DejaVu Sans Mono", "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1400px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    padding: 68px 80px 56px;
+  }
+  .kicker {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 30px;
+    border-bottom: 2px solid var(--ink);
+  }
+  h1 {
+    font-weight: 400;
+    font-size: 76px;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    margin-top: 18px;
+  }
+  h1 em { color: var(--accent); }
+  .tagline {
+    text-align: right;
+    font-style: italic;
+    font-size: 21px;
+    line-height: 1.5;
+    color: var(--muted);
+    padding-bottom: 4px;
+  }
+  main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+    align-items: start;
+    margin-top: 40px;
+  }
+  .col { position: relative; padding-left: 26px; }
+  /* Spine: runs from the first stage marker to the last one. */
+  .col::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: var(--spine-top, 18px);
+    bottom: var(--spine-bottom, 0);
+    border-left: 2px solid var(--ink);
+  }
+  .stage { position: relative; margin-bottom: 30px; }
+  .stage:last-child { margin-bottom: 0; }
+  .stage-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    position: relative;
+  }
+  .stage-head::before {
+    content: "";
+    position: absolute;
+    left: -26px;
+    top: 18px;
+    width: 18px;
+    border-top: 2px solid var(--ink);
+  }
+  .num {
+    font-family: var(--mono);
+    font-size: 15px;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    border-radius: 12px;
+    padding: 1px 7px;
+    position: relative;
+    top: -4px;
+  }
+  .num.base { background: var(--accent); color: var(--bg); }
+  h2 { font-weight: 400; font-size: 32px; }
+  .badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    margin-left: -4px;
+  }
+  ul {
+    list-style: none;
+    margin: 10px 0 0 52px;
+    border-left: 1px solid var(--rule);
+  }
+  li {
+    font-size: 19px;
+    line-height: 35px;
+    padding-left: 20px;
+    position: relative;
+    color: #2b2d30;
+  }
+  li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18px;
+    width: 12px;
+    border-top: 1px solid var(--rule);
+  }
+  li.group {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    line-height: 30px;
+    margin-top: 4px;
+  }
+  li.group:first-child { margin-top: 0; }
+  li.group::before { top: 15px; }
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 52px;
+    padding-top: 26px;
+    border-top: 1px solid var(--rule);
+  }
+  .motto { font-size: 23px; }
+  .motto em { color: var(--accent); }
+  .author { font-style: italic; font-size: 19px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <div class="kicker">ROADMAP</div>
+  <header>
+    <h1>Engenharia<br>de <em>IA</em></h1>
+    <p class="tagline">Do backend à arquitetura de produto.<br>11 etapas para colocar IA em produção.</p>
+  </header>
+
+  <main>
+    <section class="col">
+      <div class="stage">
+        <div class="stage-head"><span class="num base">00</span><h2>Fundamentos de engenharia</h2><span class="badge">A BASE</span></div>
+        <ul>
+          <li class="group">BACKEND</li>
+          <li>HTTP e APIs</li>
+          <li>Bancos de dados</li>
+          <li>Filas e processamento assíncrono</li>
+          <li>Resiliência</li>
+          <li>Cache</li>
+          <li>Observabilidade</li>
+          <li>Design de sistemas</li>
+          <li class="group">FRONTEND</li>
+          <li>Streaming na interface</li>
+          <li>UX de latência e incerteza</li>
+          <li>Feedback e controle do usuário</li>
+        </ul>
+      </div>
+      <div class="stage">
+        <div class="stage-head"><span class="num">01</span><h2>Fundamentos de LLM</h2></div>
+        <ul>
+          <li>Transformers e atenção</li>
+          <li>Inferência e decodificação</li>
+          <li>Tokenização</li>
+          <li>Janela de contexto e limites</li>
+        </ul>
+      </div>
+      <div class="stage">
+        <div class="stage-head"><span class="num">02</span><h2>Prompt e contexto</h2></div>
+        <ul>
+          <li>Prompt e aprendizado em contexto</li>
+          <li>Engenharia de contexto</li>
+          <li>Saída estruturada e schemas</li>
+          <li>Decodificação restrita</li>
+        </ul>
+      </div>
+      <div class="stage">
+        <div class="stage-head"><span class="num">03</span><h2>Representações</h2></div>
+        <ul>
+          <li>Embeddings</li>
+          <li>Busca por similaridade</li>
+          <li>Bancos vetoriais</li>
+          <li>Recuperação híbrida</li>
+        </ul>
+      </div>
+      <div class="stage">
+        <div class="stage-head"><span class="num">04</span><h2>RAG</h2></div>
+        <ul>
+          <li>Chunking</li>
+          <li>Busca híbrida</li>
+          <li>Reranking</li>
+          <li>Reescrita de consulta</li>
+          <li>GraphRAG</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="col">
+      <div class="stage">
+        <div class="stage-head"><span class="num">05</span><h2>Ferramentas e agentes</h2></div>
+        <ul>
+          <li>Chamada de ferramentas</li>
+          <li>Workflows agênticos</li>
+          <li>Memória e estado do agente</li>
+          <li>MCP</li>
+          <li>A2A e interoperabilidade</li>
+          <li>Humano no loop</li>
+        </ul>
+      </div>
+      <div class="stage">
+        <div class="stage-head"><span class="num">06</span><h2>Avaliação</h2></div>
+        <ul>
+          <li>Evals</li>
+          <li>Datasets de teste</li>
+          <li>Métricas em produção</li>
+          <li>Tracing e depuração</li>
+        </ul>
+      </div>
+      <div class="stage">
+        <div class="stage-head"><span class="num">07</span><h2>Segurança</h2></div>
+        <ul>
+          <li>Guardrails</li>
+          <li>Segurança de IA</li>
+          <li>Defesa contra prompt injection</li>
+        </ul>
+      </div>
+      <div class="stage">
+        <div class="stage-head"><span class="num">08</span><h2>LLMOps e serving</h2></div>
+        <ul>
+          <li>Escolha e roteamento de modelo</li>
+          <li>Cache, latência e custo</li>
+          <li>vLLM e TGI</li>
+          <li>Quantização e batching</li>
+          <li>Ciclo de vida em produção</li>
+        </ul>
+      </div>
+      <div class="stage">
+        <div class="stage-head"><span class="num">09</span><h2>Adaptação</h2></div>
+        <ul>
+          <li>Fine-tuning</li>
+          <li>PEFT</li>
+          <li>LoRA e QLoRA</li>
+          <li>Distilação</li>
+        </ul>
+      </div>
+      <div class="stage">
+        <div class="stage-head"><span class="num">10</span><h2>Avançado</h2></div>
+        <ul>
+          <li>IA multimodal</li>
+          <li>Grafos de conhecimento</li>
+          <li>Arquitetura de apps de IA</li>
+          <li>Integração com o produto</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="motto">Aprenda a entregar sistemas de IA, <em>não só a escrever prompt.</em></p>
+    <p class="author">Felipe Bossolani</p>
+  </footer>
+
+  <script>
+    // Spine ends at the last stage's connector, like the original.
+    for (const col of document.querySelectorAll('.col')) {
+      const last = col.querySelector('.stage:last-child');
+      col.style.setProperty('--spine-bottom', (last.offsetHeight - 18) + 'px');
+    }
+    // Read by render.sh to size the screenshot.
+    document.body.dataset.height = Math.ceil(document.body.getBoundingClientRect().height);
+  </script>
+</body>
+</html>
