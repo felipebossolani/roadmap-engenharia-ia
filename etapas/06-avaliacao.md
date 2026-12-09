@@ -34,7 +34,7 @@ Um modelo avaliando outro escala a revisão humana. Só vale depois de você med
 - ⭐ [Using LLM-as-a-judge for evaluation, de Hamel Husain](https://hamel.dev/blog/posts/llm-judge/) 🇺🇸
 - [Evaluating the effectiveness of LLM-evaluators, de Eugene Yan](https://eugeneyan.com/writing/llm-evaluators) 🇺🇸
 - [Who validates the validators?, de Shreya Shankar e outros](https://arxiv.org/abs/2404.12272) 🇺🇸
-- [Judging LLM-as-a-judge with MT-Bench and Chatbot Arena, o artigo](https://arxiv.org/abs/2306.05685) 🇺🇸
+- [Configurar um modelo de avaliação básico, de Maud Nalpas (Chrome for Developers)](https://developer.chrome.com/docs/ai/evals/judge-basic?hl=pt-br) 🇧🇷
 
 **Conecta com:** [07. Guardrails](07-seguranca.md#guardrails) · [08. Escolha e roteamento de modelo](08-llmops-e-serving.md#escolha-e-roteamento-de-modelo)
 
@@ -45,6 +45,7 @@ O conjunto de casos é o ativo que sobrevive à troca de modelo e de prompt. Com
 - ⭐ [How many examples do I need for an eval?, de Hamel Husain e Shreya Shankar](https://hamel.dev/blog/posts/evals-faq/how-many-examples-do-i-need-for-an-eval.html) 🇺🇸
 - [What is the best approach for generating synthetic data?, de Hamel Husain e Shreya Shankar](https://hamel.dev/blog/posts/evals-faq/what-is-the-best-approach-for-generating-synthetic-data.html) 🇺🇸
 - [What should I do when my gold eval dataset becomes stale?, de Hamel Husain e Shreya Shankar](https://hamel.dev/blog/posts/evals-faq/what-should-i-do-when-my-gold-eval-dataset-becomes-stale.html) 🇺🇸
+- [Executar avaliações, de Maud Nalpas (Chrome for Developers)](https://developer.chrome.com/docs/ai/evals/run?hl=pt-br) 🇧🇷
 
 **Conecta com:** [09. Dados sintéticos](09-adaptacao.md#dados-sintéticos) · [09. Fine-tuning](09-adaptacao.md#fine-tuning)
 

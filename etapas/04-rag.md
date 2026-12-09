@@ -22,7 +22,7 @@ PDF, planilha e HTML chegam bagunçados. Se a tabela vira sopa de texto na inges
 - ⭐ [Docling, conversão de documentos para IA](https://github.com/docling-project/docling) 🇺🇸
 - [Marker, PDF para Markdown e JSON](https://github.com/datalab-to/marker) 🇺🇸
 - [Unstructured, extração de documentos](https://github.com/Unstructured-IO/unstructured) 🇺🇸
-- [Documentação do LlamaIndex](https://developers.llamaindex.ai/python/framework/) 🇺🇸
+- [Solução RAG no Azure: carregamento, análise de layout e estrutura de documentos, Microsoft Learn](https://learn.microsoft.com/pt-br/azure/architecture/ai-ml/guide/rag/rag-chunking-phase) 🇧🇷
 
 **Conecta com:** [07. Privacidade e dados sensíveis](07-seguranca.md#privacidade-e-dados-sensíveis) · [10. IA multimodal](10-produto-e-arquitetura.md#ia-multimodal)
 
@@ -66,7 +66,7 @@ O usuário pergunta com contexto implícito, erro de digitação e várias pergu
 - ⭐ [RAG is more than just embedding search, de Jason Liu](https://python.useinstructor.com/blog/2023/09/17/rag-is-more-than-just-embedding-search/) 🇺🇸
 - [Query Transformations, da LangChain](https://www.langchain.com/blog/query-transformations) 🇺🇸
 - [HyDE: Precise Zero-Shot Dense Retrieval without Relevance Labels, o artigo](https://arxiv.org/abs/2212.10496) 🇺🇸
-- [Query Rewriting for Retrieval-Augmented Large Language Models, o artigo](https://arxiv.org/abs/2305.14283) 🇺🇸
+- [Solução RAG no Azure: tradução de consulta (ampliação, decomposição, reescrita, HyDE), Microsoft Learn](https://learn.microsoft.com/pt-br/azure/architecture/ai-ml/guide/rag/rag-information-retrieval) 🇧🇷
 
 **Conecta com:** [05. Workflows agênticos](05-ferramentas-e-agentes.md#workflows-agênticos)
 

@@ -20,7 +20,7 @@ Modelo é um componente, não o sistema. Gateway, contexto, guardrails, cache, r
 Imagem, PDF escaneado e áudio entram no mesmo modelo que texto. Cada imagem vira tokens e custo, e a precisão em detalhe fino ainda varia muito.
 
 - ⭐ [Multimodality and large multimodal models, de Chip Huyen](https://huyenchip.com/2023/10/10/multimodal.html) 🇺🇸
-- [Visão, documentação da Anthropic](https://platform.claude.com/docs/en/build-with-claude/vision) 🇺🇸
+- [Visão, documentação da Anthropic](https://platform.claude.com/docs/pt-BR/build-with-claude/vision) 🇧🇷
 - [Vision language models explained, da Hugging Face](https://huggingface.co/blog/vlms) 🇺🇸
 - [Speech to text, documentação da OpenAI](https://developers.openai.com/api/docs/guides/speech-to-text) 🇺🇸
 
@@ -32,7 +32,7 @@ A unidade que importa é o custo por tarefa resolvida, não o preço por token. 
 
 - ⭐ [Strategy: building with LLMs without getting out-maneuvered, de Eugene Yan, Hamel Husain e outros](https://applied-llms.org/#strategy-building-with-llms-without-getting-out-maneuvered) 🇺🇸
 - [Welcome to LLMflation: o custo de inferência caindo, da a16z](https://a16z.com/llmflation-llm-inference-cost/) 🇺🇸
-- [Pricing, documentação da Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) 🇺🇸
+- [Preços, documentação da Anthropic](https://platform.claude.com/docs/pt-BR/about-claude/pricing) 🇧🇷
 - [Artificial Analysis, comparativo de qualidade, preço e velocidade](https://artificialanalysis.ai/) 🇺🇸
 
 **Conecta com:** [Quando não usar IA](#quando-não-usar-ia) · [Arquitetura de apps de IA](#arquitetura-de-apps-de-ia)

@@ -13,7 +13,6 @@ A arquitetura por trás de todo LLM atual. Atenção explica por que contexto cu
 
 - ⭐ [The Illustrated Transformer, de Jay Alammar](https://jalammar.github.io/illustrated-transformer/) 🇺🇸
 - [Attention in transformers, step-by-step, de 3Blue1Brown](https://www.3blue1brown.com/lessons/attention) 🇺🇸
-- [Transformer Explainer, visualização interativa](https://poloclub.github.io/transformer-explainer/) 🇺🇸
 - [Let's build GPT, de Andrej Karpathy](https://www.youtube.com/watch?v=kCc8FmEb1nY) 🇺🇸
 - [Attention Is All You Need, o artigo original](https://arxiv.org/abs/1706.03762) 🇺🇸
 
@@ -26,6 +25,7 @@ O modelo gera um token por vez. Temperatura, amostragem e KV cache decidem quali
 - ⭐ [How to generate text: decoding methods, da Hugging Face](https://huggingface.co/blog/how-to-generate) 🇺🇸
 - [KV cache from scratch, da Hugging Face](https://huggingface.co/blog/kv-cache) 🇺🇸
 - [Large transformer model inference optimization, de Lilian Weng](https://lilianweng.github.io/posts/2023-01-10-inference-optimization/) 🇺🇸
+- [Estratégias de geração, documentação do Transformers (Hugging Face)](https://huggingface.co/docs/transformers/pt/generation_strategies) 🇧🇷
 
 **Conecta com:** [02. Decodificação restrita](02-prompt-e-contexto.md#decodificação-restrita) · [08. Servidores de inferência](08-llmops-e-serving.md#servidores-de-inferência)
 
@@ -44,7 +44,7 @@ O modelo não vê letras, vê tokens. Isso explica a cobrança por token, os err
 Caber na janela não quer dizer ser usado. A qualidade cai com contexto longo, e o meio da janela é o que o modelo mais ignora.
 
 - ⭐ [Context Rot, da Chroma](https://www.trychroma.com/research/context-rot) 🇺🇸
-- [Context windows, documentação da Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows) 🇺🇸
+- [Janelas de contexto, documentação da Anthropic](https://platform.claude.com/docs/pt-BR/build-with-claude/context-windows) 🇧🇷
 - [Lost in the Middle: how language models use long contexts](https://arxiv.org/abs/2307.03172) 🇺🇸
 
 **Conecta com:** [02. Engenharia de contexto](02-prompt-e-contexto.md#engenharia-de-contexto) · [04. RAG](04-rag.md)
@@ -54,7 +54,7 @@ Caber na janela não quer dizer ser usado. A qualidade cai com contexto longo, e
 Alguns modelos pensam antes de responder e gastam tokens nisso. Acertam mais em tarefas de várias etapas, mas custam mais e demoram mais.
 
 - ⭐ [Understanding reasoning LLMs, de Sebastian Raschka](https://magazine.sebastianraschka.com/p/understanding-reasoning-llms) 🇺🇸
-- [Extended thinking, documentação da Anthropic](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) 🇺🇸
+- [Pensamento estendido, documentação da Anthropic](https://platform.claude.com/docs/pt-BR/build-with-claude/extended-thinking) 🇧🇷
 - [Reasoning models, documentação da OpenAI](https://developers.openai.com/api/docs/guides/reasoning) 🇺🇸
 - [DeepSeek-R1, o artigo](https://arxiv.org/abs/2501.12948) 🇺🇸
 

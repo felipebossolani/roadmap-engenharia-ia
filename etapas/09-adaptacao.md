@@ -11,6 +11,7 @@ Fine-tuning ensina forma e comportamento, não fatos novos. Antes dele, esgote p
 - ⭐ [Optimizing LLM accuracy, documentação da OpenAI](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy) 🇺🇸
 - [Is fine-tuning still valuable?, de Hamel Husain](https://hamel.dev/blog/posts/fine_tuning_valuable.html) 🇺🇸
 - [Fine tuning is for form, not facts, da Anyscale](https://www.anyscale.com/blog/fine-tuning-is-for-form-not-facts) 🇺🇸
+- [Ajustando seu LLM, aula do Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/pt-BR/18-fine-tuning/README.md) 🇧🇷
 
 **Conecta com:** [10. Economia de IA](10-produto-e-arquitetura.md#economia-de-ia) · [10. Quando não usar IA](10-produto-e-arquitetura.md#quando-não-usar-ia)
 
@@ -64,6 +65,7 @@ Um modelo grande ensina um pequeno uma tarefa específica. Você paga o treino u
 - ⭐ [Distilling step-by-step, do Google Research](https://research.google/blog/distilling-step-by-step-outperforming-larger-language-models-with-less-training-data-and-smaller-model-sizes/) 🇺🇸
 - [Distilling the knowledge in a neural network, de Hinton, Vinyals e Dean](https://arxiv.org/abs/1503.02531) 🇺🇸
 - [Model distillation in the API, da OpenAI](https://openai.com/index/api-model-distillation/) 🇺🇸
+- [LLMs: ajuste fino, destilação e engenharia de comando, do curso de machine learning do Google](https://developers.google.com/machine-learning/crash-course/llm/tuning?hl=pt-br) 🇧🇷
 
 **Conecta com:** [10. Economia de IA](10-produto-e-arquitetura.md#economia-de-ia)
 

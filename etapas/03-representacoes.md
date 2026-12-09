@@ -24,7 +24,7 @@ O ranking público não é o seu dado. Idioma, dimensão, tamanho máximo de ent
 - ⭐ [MTEB Leaderboard, da Hugging Face](https://huggingface.co/spaces/mteb/leaderboard) 🇺🇸
 - [MTEB: Massive Text Embedding Benchmark, o artigo](https://arxiv.org/abs/2210.07316) 🇺🇸
 - [Introduction to Matryoshka Embedding Models, da Hugging Face](https://huggingface.co/blog/matryoshka) 🇺🇸
-- [Sentence Transformers, documentação](https://sbert.net/) 🇺🇸
+- [Solução RAG no Azure: fase de geração de embeddings (como escolher o modelo), Microsoft Learn](https://learn.microsoft.com/pt-br/azure/architecture/ai-ml/guide/rag/rag-generate-embeddings) 🇧🇷
 
 **Conecta com:** [06. Datasets de teste](06-avaliacao.md#datasets-de-teste) · [08. Modelos abertos e execução local](08-llmops-e-serving.md#modelos-abertos-e-execução-local)
 

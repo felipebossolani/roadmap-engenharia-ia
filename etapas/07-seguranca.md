@@ -26,7 +26,7 @@ Documento, e-mail, página web e resultado de ferramenta podem carregar instruç
 - ⭐ [The lethal trifecta for AI agents, de Simon Willison](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) 🇺🇸
 - [Design patterns for securing LLM agents against prompt injections, o artigo](https://arxiv.org/abs/2506.08837) 🇺🇸
 - [LLM01: Prompt injection, da OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) 🇺🇸
-- [Prompt injection, por Simon Willison](https://simonwillison.net/tags/prompt-injection/) 🇺🇸
+- [Projetando agentes de IA para resistir à injeção de prompt, da OpenAI](https://openai.com/pt-BR/index/designing-agents-to-resist-prompt-injection/) 🇧🇷
 
 **Conecta com:** [Permissões e sandbox de agentes](#permissões-e-sandbox-de-agentes) · [10. Arquitetura de apps de IA](10-produto-e-arquitetura.md#arquitetura-de-apps-de-ia)
 
