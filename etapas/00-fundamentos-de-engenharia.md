@@ -24,6 +24,7 @@ Histórico de conversa, memória de agente e vetores moram em banco. Índice err
 - ⭐ [Use The Index, Luke, de Markus Winand](https://use-the-index-luke.com/) 🇺🇸
 - [PostgreSQL Exercises](https://pgexercises.com/) 🇺🇸
 - [Intro to Database Systems, CMU 15-445](https://15445.courses.cs.cmu.edu/) 🇺🇸
+- [Otimizando o desempenho de consultas do PostgreSQL, AWS Prescriptive Guidance](https://docs.aws.amazon.com/pt_br/prescriptive-guidance/latest/postgresql-query-tuning/introduction.html) 🇧🇷
 
 **Conecta com:** [03. Bancos vetoriais](03-representacoes.md#bancos-vetoriais) · [05. Memória e estado do agente](05-ferramentas-e-agentes.md#memória-e-estado-do-agente)
 
@@ -31,7 +32,7 @@ Histórico de conversa, memória de agente e vetores moram em banco. Índice err
 
 Chamada de LLM leva segundos e falha com frequência. Ingestão de documentos e agentes longos não cabem num request síncrono.
 
-- ⭐ [Avoiding insurmountable queue backlogs, AWS Builders' Library](https://builder.aws.com/content/3EuRcgkTP1MI0c7zM8W6HL3WIqA/avoiding-insurmountable-queue-backlogs) 🇺🇸
+- ⭐ [Prevenção de backlogs intransponíveis de filas, AWS Builders' Library](https://aws.amazon.com/pt/builders-library/avoiding-insurmountable-queue-backlogs/) 🇧🇷
 - [Understanding Temporal: durable execution](https://docs.temporal.io/evaluate/understanding-temporal) 🇺🇸
 - [Tutoriais do RabbitMQ](https://www.rabbitmq.com/tutorials) 🇺🇸
 - [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/) 🇺🇸
@@ -42,7 +43,7 @@ Chamada de LLM leva segundos e falha com frequência. Ingestão de documentos e 
 
 Provedor de modelo devolve 429 e 529 com frequência. Timeout, retry com jitter e circuit breaker decidem se a feature degrada ou cai.
 
-- ⭐ [Timeouts, retries, and backoff with jitter, AWS Builders' Library](https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter) 🇺🇸
+- ⭐ [Tempos limite, novas tentativas e recuo com jitter, AWS Builders' Library](https://aws.amazon.com/pt/builders-library/timeouts-retries-and-backoff-with-jitter/) 🇧🇷
 - [Exponential backoff and jitter, AWS Architecture Blog](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/) 🇺🇸
 - [Addressing cascading failures, Google SRE Book](https://sre.google/sre-book/addressing-cascading-failures/) 🇺🇸
 - [Circuit Breaker, de Martin Fowler](https://martinfowler.com/bliki/CircuitBreaker.html) 🇺🇸
@@ -56,6 +57,7 @@ Token é o custo que mais cresce. Cache certo corta custo e latência; cache err
 - ⭐ [Caching challenges and strategies, AWS Builders' Library](https://builder.aws.com/content/3K9TeXp6strMiJ4vhakpRD7BQWO/caching-challenges-and-strategies) 🇺🇸
 - [Caching best practices, da AWS](https://aws.amazon.com/caching/best-practices/) 🇺🇸
 - [Documentação do Redis](https://redis.io/docs/latest/) 🇺🇸
+- [Padrão Cache-Aside, Microsoft Learn](https://learn.microsoft.com/pt-br/azure/architecture/patterns/cache-aside) 🇧🇷
 
 **Conecta com:** [08. Cache, latência e custo](08-llmops-e-serving.md#cache-latência-e-custo)
 
@@ -110,6 +112,7 @@ Polegar, edição e aprovação de ação são controle para o usuário e dado p
 
 - ⭐ [Feedback + Control, People + AI Guidebook (Google PAIR)](https://pair.withgoogle.com/chapter/feedback-controls/) 🇺🇸
 - [Guidelines for Human-AI Interaction, da Microsoft](https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/) 🇺🇸
+- [Machine learning, Human Interface Guidelines da Apple](https://developer.apple.com/design/human-interface-guidelines/machine-learning) 🇺🇸
 
 **Conecta com:** [05. Humano no loop](05-ferramentas-e-agentes.md#humano-no-loop) · [06. Datasets de teste](06-avaliacao.md#datasets-de-teste)
 

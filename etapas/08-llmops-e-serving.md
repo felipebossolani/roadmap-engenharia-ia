@@ -10,7 +10,7 @@ Rodar barato, rápido e sem cair.
 
 Nem toda chamada precisa do modelo mais caro. Mandar o fácil para o modelo pequeno e o difícil para o grande corta custo sem perder qualidade, desde que você meça.
 
-- ⭐ [Choosing the right model, documentação da Anthropic](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) 🇺🇸
+- ⭐ [Escolhendo o modelo certo, documentação da Anthropic](https://platform.claude.com/docs/pt-BR/about-claude/models/choosing-a-model) 🇧🇷
 - [RouteLLM: roteamento de LLM com custo menor, da LMSYS](https://www.lmsys.org/blog/2024-07-01-routellm/) 🇺🇸
 - [FrugalGPT: how to use LLMs while reducing cost and improving performance](https://arxiv.org/abs/2305.05176) 🇺🇸
 - [Artificial Analysis, comparativo de qualidade, preço e velocidade](https://artificialanalysis.ai/) 🇺🇸
@@ -21,9 +21,9 @@ Nem toda chamada precisa do modelo mais caro. Mandar o fácil para o modelo pequ
 
 Prefixo repetido no prompt pode sair mais barato e mais rápido com cache. O que não precisa de resposta na hora vai para batch, com desconto.
 
-- ⭐ [Prompt caching, documentação da Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) 🇺🇸
+- ⭐ [Cache de prompt, documentação da Anthropic](https://platform.claude.com/docs/pt-BR/build-with-claude/prompt-caching) 🇧🇷
 - [Latency optimization, documentação da OpenAI](https://developers.openai.com/api/docs/guides/latency-optimization) 🇺🇸
-- [Batch processing, documentação da Anthropic](https://platform.claude.com/docs/en/build-with-claude/batch-processing) 🇺🇸
+- [Processamento em lote, documentação da Anthropic](https://platform.claude.com/docs/pt-BR/build-with-claude/batch-processing) 🇧🇷
 - [Patterns for building LLM-based systems, de Eugene Yan](https://eugeneyan.com/writing/llm-patterns/) 🇺🇸
 
 **Conecta com:** [10. Economia de IA](10-produto-e-arquitetura.md#economia-de-ia) · [10. Arquitetura de apps de IA](10-produto-e-arquitetura.md#arquitetura-de-apps-de-ia)
