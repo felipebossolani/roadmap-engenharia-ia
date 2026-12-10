@@ -1,0 +1,11 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const readme = await getEntry('home', 'readme');
+if (!readme) throw new Error('README.md not found');
+const { Content } = await render(readme);
+---
+<Base title="Roadmap de Engenharia de IA">
+  <Content />
+</Base>
