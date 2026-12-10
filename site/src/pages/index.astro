@@ -1,11 +1,165 @@
 ---
 import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { loadRoadmap, type Stage, type Topic } from '../stages';
 
 const readme = await getEntry('home', 'readme');
 if (!readme) throw new Error('README.md not found');
 const { Content } = await render(readme);
+const { stages, related } = await loadRoadmap();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const groups = (stage: Stage) => {
+  const out: { name?: string; topics: Topic[] }[] = [];
+  for (const topic of stage.topics) {
+    const last = out.at(-1);
+    if (last && last.name === topic.group) last.topics.push(topic);
+    else out.push({ name: topic.group, topics: [topic] });
+  }
+  return out;
+};
 ---
 <Base title="Roadmap de Engenharia de IA">
-  <Content />
+  <section class="hero">
+    <h1>Roadmap de Engenharia de IA</h1>
+    <p class="lead">Da base de engenharia ao produto. {stages.length} etapas para colocar IA em produção, não só escrever prompt.</p>
+    <p class="hint">Clique num tópico para estudar. Passe o mouse para ver onde ele volta a aparecer.</p>
+  </section>
+
+  <div class="map" id="map">
+    {stages.map((stage, i) => (
+      <article class:list={['stage', { base: i === 0 }]} data-key={stage.id}>
+        <a class="stage-head" href={`${base}/etapas/${stage.id}/`} data-key={stage.id}>
+          <span class="badge">{stage.number}</span>
+          <span class="stage-name">{stage.name}</span>
+          <span class="progress" data-progress={stage.id} data-total={stage.checklist}></span>
+        </a>
+        <p class="summary">{stage.summary}</p>
+        <div class="groups">
+          {groups(stage).map((g) => (
+            <div class="group">
+              {g.name && <p class="group-name">{g.name}</p>}
+              <ul>
+                {g.topics.map((t) => (
+                  <li><a class="topic" href={`${base}/etapas/${stage.id}/#${t.slug}`} data-key={t.key}>{t.text}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div class="bar"><span data-bar={stage.id}></span></div>
+      </article>
+    ))}
+  </div>
+
+  <div class="readme">
+    <Content />
+  </div>
 </Base>
+
+<script is:inline type="application/json" id="related" set:html={JSON.stringify(related)} />
+
+<script>
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const map = document.getElementById('map')!;
+  const related: Record<string, string[]> = JSON.parse(document.getElementById('related')!.textContent ?? '{}');
+  const items = [...map.querySelectorAll<HTMLElement>('[data-key]')];
+
+  const clear = () => {
+    map.classList.remove('is-focus');
+    items.forEach((el) => el.classList.remove('is-related', 'is-active'));
+  };
+  const focus = (key: string) => {
+    clear();
+    const keys = new Set(related[key] ?? []);
+    if (!keys.size) return;
+    map.classList.add('is-focus');
+    items.forEach((el) => {
+      const k = el.dataset.key!;
+      if (k === key) el.classList.add('is-active');
+      else if (keys.has(k)) el.classList.add('is-related');
+    });
+  };
+  map.querySelectorAll<HTMLElement>('a[data-key]').forEach((el) => {
+    el.addEventListener('mouseenter', () => focus(el.dataset.key!));
+    el.addEventListener('focus', () => focus(el.dataset.key!));
+    el.addEventListener('mouseleave', clear);
+    el.addEventListener('blur', clear);
+  });
+
+  // Checklist progress saved on each stage page.
+  map.querySelectorAll<HTMLElement>('[data-progress]').forEach((el) => {
+    const id = el.dataset.progress!;
+    const total = Number(el.dataset.total);
+    const saved: boolean[] = JSON.parse(localStorage.getItem(`roadmap:${base}/etapas/${id}/`) ?? '[]');
+    const done = saved.filter(Boolean).length;
+    if (!done || !total) return;
+    el.textContent = `${done}/${total}`;
+    const bar = map.querySelector<HTMLElement>(`[data-bar="${id}"]`);
+    if (bar) bar.style.width = `${(100 * done) / total}%`;
+  });
+</script>
+
+<style>
+  .hero { margin-bottom: 2rem; }
+  .hero h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin-bottom: 0.5rem; }
+  .lead { font: 1.2rem/1.5 var(--serif); color: var(--muted); margin: 0 0 0.75rem; }
+  .hint { font: 0.78rem var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin: 0; }
+
+  .map {
+    width: min(1160px, calc(100vw - 2.5rem));
+    margin: 0 0 3rem 50%;
+    transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1rem;
+  }
+  .stage {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem 1.3rem;
+    overflow: hidden;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .stage.base { grid-column: 1 / -1; }
+  .stage-head { display: flex; align-items: baseline; gap: 0.6rem; text-decoration: none; color: var(--ink); border-radius: 6px; }
+  .badge {
+    font: 600 0.75rem var(--mono); color: var(--accent);
+    border: 1px solid var(--accent); border-radius: 999px; padding: 0.1rem 0.45rem;
+    flex-shrink: 0; transform: translateY(-2px);
+  }
+  .base .badge { background: var(--accent); color: #fff; }
+  .stage-name { font: 600 1.25rem/1.25 var(--serif); }
+  .stage-head:hover .stage-name { color: var(--accent); }
+  .progress { margin-left: auto; font: 0.75rem var(--mono); color: var(--accent); }
+  .summary { color: var(--muted); font-size: 0.9rem; line-height: 1.45; margin: 0.4rem 0 0.8rem; }
+
+  .groups { display: grid; gap: 0 2rem; }
+  .base .groups { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .group-name { font: 600 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0.2rem 0 0.3rem; }
+  .group ul { list-style: none; padding: 0; margin: 0; }
+  .group li { margin: 0; }
+  .topic {
+    display: block; padding: 0.28rem 0.5rem; margin: 0 -0.5rem;
+    border-radius: 6px; color: var(--ink); text-decoration: none; font-size: 0.95rem; line-height: 1.35;
+    transition: background 0.15s, color 0.15s, opacity 0.15s;
+  }
+  .topic::before { content: '→ '; color: var(--line); transition: color 0.15s; }
+  .topic:hover, .topic:focus-visible { background: var(--accent-soft); color: var(--accent); outline: none; }
+  .topic:hover::before { color: var(--accent); }
+
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: transparent; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--accent); }
+
+  .map.is-focus .topic:not(.is-active):not(.is-related) { opacity: 0.3; }
+  .map.is-focus .stage:not(.is-related):not(:has(.is-related, .is-active)) { opacity: 0.55; }
+  .topic.is-active { background: var(--accent); color: #fff; }
+  .topic.is-active::before { color: #fff; }
+  .topic.is-related { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .stage.is-related { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .stage-head.is-active .stage-name { color: var(--accent); }
+
+  .readme :global(h2:first-child) { margin-top: 0; }
+</style>
