@@ -25,7 +25,7 @@ jobs:
             --max-retries 3
             --accept 200,206,429
             --user-agent "Mozilla/5.0 (link checker)"
-            --exclude "^https://(x|twitter)\.com/"
+            --exclude "^https://(x|twitter)\.com/" --exclude "^https://felipebossolani\.github\.io/"
             README.md CONTRIBUTING.md etapas/*.md
           fail: ${{ github.event_name == 'pull_request' }}
 
