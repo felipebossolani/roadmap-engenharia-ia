@@ -30,6 +30,7 @@ Uma ou duas frases: por que isso importa para quem coloca IA em produção.
 - Toda fonte leva 🇧🇷 (tem versão em português, e o link aponta para ela) ou 🇺🇸 (só inglês).
 - **Conecta com** só entra quando existe uma ligação real com outro tópico.
 - Se você mudar um tópico, atualize também a árvore do [README](README.md) e a imagem. A imagem sai de [`roadmap/roadmap.html`](roadmap/roadmap.html): rode `./roadmap/render.sh` (precisa do Chrome) e confira o PNG.
+- O site é gerado dos mesmos arquivos e publicado sozinho depois do merge. Não edite nada em `site/` para mudar conteúdo.
 
 ## Links
 
