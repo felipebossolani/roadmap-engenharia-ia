@@ -22,8 +22,7 @@ const groups = (stage: Stage) => {
 <Base title="Roadmap de Engenharia de IA">
   <section class="hero">
     <h1>Roadmap de Engenharia de IA</h1>
-    <p class="lead">Da base de engenharia ao produto. {stages.length} etapas para colocar IA em produção, não só escrever prompt.</p>
-    <p class="hint">Clique num tópico para estudar. Passe o mouse para ver onde ele volta a aparecer.</p>
+    <p class="lead">Da base de engenharia ao produto, em {stages.length} etapas.</p>
   </section>
 
   <div class="map" id="map">
@@ -103,8 +102,7 @@ const groups = (stage: Stage) => {
 <style>
   .hero { margin-bottom: 2rem; }
   .hero h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin-bottom: 0.5rem; }
-  .lead { font: 1.2rem/1.5 var(--serif); color: var(--muted); margin: 0 0 0.75rem; }
-  .hint { font: 0.78rem var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin: 0; }
+  .lead { font: 1.2rem/1.5 var(--serif); color: var(--muted); margin: 0; }
 
   .map {
     width: min(1160px, calc(100vw - 2.5rem));
