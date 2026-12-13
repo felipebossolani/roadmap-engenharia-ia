@@ -18,7 +18,7 @@ export interface Stage {
   checklist: number;
 }
 
-const NOT_TOPICS = new Set(['Você domina quando']);
+const NOT_TOPICS = new Set(['Você domina quando', 'No projeto']);
 const LINK = /\]\(([^)#\s]+)\.md(?:#([^)\s]+))?\)/g;
 
 export async function loadRoadmap() {

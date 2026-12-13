@@ -116,6 +116,19 @@ Polegar, edição e aprovação de ação são controle para o usuário e dado p
 
 **Conecta com:** [05. Humano no loop](05-ferramentas-e-agentes.md#humano-no-loop) · [06. Datasets de teste](06-avaliacao.md#datasets-de-teste)
 
+## No projeto
+
+O [Radar de vagas](https://radar-vagas.fbossolani.workers.dev) é o projeto prático deste roadmap: coleta vagas de tecnologia das páginas de carreira de empresas brasileiras. Na etapa 00 ainda não tem IA, só a base que vai aguentar o modelo depois. Código na tag [`etapa-00`](https://github.com/felipebossolani/radar-vagas/tree/etapa-00).
+
+| Tópico | No Radar |
+|---|---|
+| [HTTP e APIs](#http-e-apis) | API com validação de entrada e erros em JSON: [`src/api.ts`](https://github.com/felipebossolani/radar-vagas/blob/etapa-00/src/api.ts) |
+| [Bancos de dados](#bancos-de-dados) | D1 (SQLite) com migrações versionadas e índices para a busca: [`migrations/`](https://github.com/felipebossolani/radar-vagas/tree/etapa-00/migrations) |
+| [Filas e processamento assíncrono](#filas-e-processamento-assíncrono) | Um agendamento põe uma mensagem por empresa na fila, e só vaga nova ou alterada é gravada: [`src/crawl.ts`](https://github.com/felipebossolani/radar-vagas/blob/etapa-00/src/crawl.ts) |
+| [Resiliência](#resiliência) | Timeout, retry com backoff e jitter, fila de mensagens mortas, e lista vazia não apaga vagas: [`src/http.ts`](https://github.com/felipebossolani/radar-vagas/blob/etapa-00/src/http.ts) |
+| [Cache](#cache) | `Cache-Control` nas respostas da API |
+| [Observabilidade](#observabilidade) | Logs estruturados em JSON de cada coleta |
+
 ## Você domina quando
 
 - [ ] Sua API devolve a resposta do modelo em streaming, e o cliente consegue cancelar no meio.
