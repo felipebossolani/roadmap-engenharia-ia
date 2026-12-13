@@ -9,7 +9,8 @@ interface Props {
 const { title, description = 'Um caminho para aprender a colocar sistemas de IA em produção, não só a escrever prompt.', editPath } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const repoUrl = 'https://github.com/felipebossolani/roadmap-engenharia-ia';
-const ogImage = new URL(`${base}/roadmap-engenharia-ia.png`, Astro.site).href;
+const ogImage = new URL(`${base}/og.png`, Astro.site).href;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -20,13 +21,21 @@ const ogImage = new URL(`${base}/roadmap-engenharia-ia.png`, Astro.site).href;
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Roadmap de Engenharia de IA: da base de engenharia ao produto, em 11 etapas" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href={`data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2311524c'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'>IA</text></svg>`} />
+    <meta name="theme-color" content="#11524c" />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
   </head>
   <body>
     <header>
-      <a class="brand" href={`${base}/`}>Roadmap de Engenharia de IA</a>
+      <a class="brand" href={`${base}/`}><img src={`${base}/favicon.svg`} width="26" height="26" alt="" />Roadmap de Engenharia de IA</a>
       <nav>
         <a href={`${base}/`}>Etapas</a>
         <a href={repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -72,6 +81,8 @@ const ogImage = new URL(`${base}/roadmap-engenharia-ia.png`, Astro.site).href;
     padding-top: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line);
   }
   .brand { font: 600 1.05rem var(--serif); color: var(--ink); text-decoration: none; }
+  .brand { display: inline-flex; align-items: center; gap: 0.55rem; }
+  .brand img { flex: none; }
   nav { display: flex; gap: 1.25rem; font: 0.8rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
   nav a { color: var(--muted); text-decoration: none; }
   nav a:hover { color: var(--accent); }

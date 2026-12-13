@@ -1,3 +1,5 @@
+<img src="site/public/favicon.svg" width="64" height="64" alt="">
+
 # Roadmap de Engenharia de IA
 
 ![Roadmap de Engenharia de IA](roadmap-engenharia-ia.png)
@@ -153,7 +155,7 @@ Estou começando uma newsletter quinzenal sobre engenharia e IA na prática, vis
 
 Estrutura baseada no roadmap de [Neo Kim](https://x.com/systemdesignone). A etapa 00 veio de um comentário no post original.
 
-A imagem é gerada a partir de [`roadmap/roadmap.html`](roadmap/roadmap.html). Para regerar: `./roadmap/render.sh`.
+A imagem é gerada a partir de [`roadmap/roadmap.html`](roadmap/roadmap.html). Para regerar: `./roadmap/render.sh`. O favicon e a imagem de compartilhamento do site saem de [`site/design/`](site/design/), com `./site/design/render.sh`.
 
 O site sai deste mesmo repositório: [`site/`](site/) lê o README e as etapas e publica no GitHub Pages a cada merge na `main`. Para rodar local: `npm ci --prefix site` e `npm run dev --prefix site`.
 
