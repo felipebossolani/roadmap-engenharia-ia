@@ -5,7 +5,7 @@ const SKIPPED = ['Etapas', 'Newsletter'];
 
 export default function rehypeHome() {
   return (tree, file) => {
-    if (!file.path?.endsWith('/README.md')) return;
+    if (!file.path?.replaceAll('\\', '/').endsWith('/README.md')) return;
     const kept = [];
     let skipping = false;
     for (const node of tree.children) {
@@ -14,6 +14,7 @@ export default function rehypeHome() {
         if (node.tagName === 'h1') continue;
         if (node.tagName === 'p' && hasImageOrSiteLink(node)) continue;
       }
+      if (node.type === 'raw' && /<img\b/i.test(node.value)) continue;
       if (!skipping) kept.push(node);
     }
     tree.children = kept;
