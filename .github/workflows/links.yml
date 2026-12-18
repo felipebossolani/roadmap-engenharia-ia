@@ -2,6 +2,9 @@ name: Links
 
 on:
   pull_request:
+    paths:
+      - "**/*.md"
+      - ".github/workflows/links.yml"
   schedule:
     - cron: "0 9 * * 1" # segunda, 06h BRT
   workflow_dispatch:
