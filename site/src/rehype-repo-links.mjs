@@ -30,8 +30,8 @@ function rewrite(href, dir, base, repoUrl) {
   const file = path.posix.normalize(path.posix.join(dir, target));
   const fragment = hash ? `#${hash}` : '';
   if (file === 'README.md') return `${base}/${fragment}`;
-  const stage = file.match(/^etapas\/([^/]+)\.md$/);
-  if (stage) return `${base}/etapas/${stage[1]}/${fragment}`;
+  const page = file.match(/^(etapas|trilhas)\/([^/]+)\.md$/);
+  if (page) return `${base}/${page[1]}/${page[2]}/${fragment}`;
   return `${repoUrl}/blob/main/${file}${fragment}`;
 }
 

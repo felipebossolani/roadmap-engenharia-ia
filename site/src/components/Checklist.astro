@@ -1,0 +1,23 @@
+<script>
+  // "Você domina quando" becomes a checklist the reader can tick, saved in this browser only.
+  const boxes = [...document.querySelectorAll<HTMLInputElement>('.task-list-item input[type="checkbox"]')];
+  if (boxes.length) {
+    const key = `roadmap:${location.pathname}`;
+    const saved: boolean[] = JSON.parse(localStorage.getItem(key) ?? '[]');
+    const heading = boxes[0].closest('ul')?.previousElementSibling;
+    const progress = document.createElement('span');
+    progress.className = 'progress';
+    heading?.append(progress);
+    const update = () => {
+      const state = boxes.map((b) => b.checked);
+      localStorage.setItem(key, JSON.stringify(state));
+      progress.textContent = `${state.filter(Boolean).length}/${boxes.length}`;
+    };
+    boxes.forEach((box, i) => {
+      box.disabled = false;
+      box.checked = Boolean(saved[i]);
+      box.addEventListener('change', update);
+    });
+    update();
+  }
+</script>

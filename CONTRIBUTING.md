@@ -32,6 +32,8 @@ Uma ou duas frases: por que isso importa para quem coloca IA em produção.
 - Se você mudar um tópico, atualize também a árvore do [README](README.md) e a imagem. A imagem sai de [`roadmap/roadmap.html`](roadmap/roadmap.html): rode `./roadmap/render.sh` (precisa do Chrome) e confira o PNG.
 - O site é gerado dos mesmos arquivos e publicado sozinho depois do merge. Não edite nada em `site/` para mudar conteúdo.
 
+As trilhas de leitura ficam em [`trilhas/`](trilhas/). Lá as fontes são numeradas na ordem de estudo, sem ⭐, cada uma com uma frase sobre o que ela ensina.
+
 ## Links
 
 Um GitHub Action checa links e âncoras em todo PR e toda segunda-feira. Se o link mudou de endereço, use a URL final.
