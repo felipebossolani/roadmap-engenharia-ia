@@ -4,6 +4,8 @@ Quando o prompt não basta, mexer no modelo.
 
 **Base em 01:** [Transformers e atenção](01-fundamentos-de-llm.md#transformers-e-atenção) · [Tokenização](01-fundamentos-de-llm.md#tokenização)
 
+**Trilha de leitura:** [Por dentro do modelo](../trilhas/por-dentro-do-modelo.md), com os artigos de escala, eficiência e alinhamento.
+
 ## Quando adaptar o modelo
 
 Fine-tuning ensina forma e comportamento, não fatos novos. Antes dele, esgote prompt, contexto e RAG, e tenha evals para provar o ganho.

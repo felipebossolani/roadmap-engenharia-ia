@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Checklist from '../../components/Checklist.astro';
 
 export async function getStaticPaths() {
   const etapas = await getCollection('etapas');
@@ -14,27 +15,4 @@ const title = headings.find((h) => h.depth === 1)?.text ?? etapa.id;
 <Base title={`${title} · Roadmap de Engenharia de IA`} editPath={`etapas/${etapa.id}.md`}>
   <Content />
 </Base>
-
-<script>
-  // "Você domina quando" becomes a checklist the reader can tick, saved in this browser only.
-  const boxes = [...document.querySelectorAll<HTMLInputElement>('.task-list-item input[type="checkbox"]')];
-  if (boxes.length) {
-    const key = `roadmap:${location.pathname}`;
-    const saved: boolean[] = JSON.parse(localStorage.getItem(key) ?? '[]');
-    const heading = boxes[0].closest('ul')?.previousElementSibling;
-    const progress = document.createElement('span');
-    progress.className = 'progress';
-    heading?.append(progress);
-    const update = () => {
-      const state = boxes.map((b) => b.checked);
-      localStorage.setItem(key, JSON.stringify(state));
-      progress.textContent = `${state.filter(Boolean).length}/${boxes.length}`;
-    };
-    boxes.forEach((box, i) => {
-      box.disabled = false;
-      box.checked = Boolean(saved[i]);
-      box.addEventListener('change', update);
-    });
-    update();
-  }
-</script>
+<Checklist />

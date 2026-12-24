@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Checklist from '../../components/Checklist.astro';
+
+export async function getStaticPaths() {
+  const trilhas = await getCollection('trilhas');
+  return trilhas.map((trilha) => ({ params: { id: trilha.id }, props: { trilha } }));
+}
+
+const { trilha } = Astro.props;
+const { Content, headings } = await render(trilha);
+const title = headings.find((h) => h.depth === 1)?.text ?? trilha.id;
+const description = (trilha.body ?? '').split('\n').slice(1).find((l) => l.trim() && !l.startsWith('#'));
+---
+<Base title={`${title} · Roadmap de Engenharia de IA`} description={description} editPath={`trilhas/${trilha.id}.md`}>
+  <Content />
+</Base>
+<Checklist />

@@ -35,6 +35,10 @@ _Atualizado em dezembro de 2026._
 | Tech lead ou arquiteto | o que já conhece da 00 | 06, 07, 08, 10, e a 01 para calibrar conversa |
 | Produto (PM, design) | 03, 08, 09 | 00 (Frontend), 01 (visão geral), 06, 10 |
 
+## Trilha de leitura
+
+[Por dentro do modelo](trilhas/por-dentro-do-modelo.md): 27 fontes em ordem de estudo, de redes neurais a agentes, para entender como um LLM é construído. Cada bloco aponta para as etapas onde aquilo é usado.
+
 ## Etapas
 
 | Etapa | O que cobre |
@@ -157,7 +161,7 @@ Estrutura baseada no roadmap de [Neo Kim](https://x.com/systemdesignone). A etap
 
 A imagem é gerada a partir de [`roadmap/roadmap.html`](roadmap/roadmap.html). Para regerar: `./roadmap/render.sh`. O favicon e a imagem de compartilhamento do site saem de [`site/design/`](site/design/), com `./site/design/render.sh`.
 
-O site sai deste mesmo repositório: [`site/`](site/) lê o README e as etapas e publica no GitHub Pages a cada merge na `main`. Para rodar local: `npm ci --prefix site` e `npm run dev --prefix site`.
+O site sai deste mesmo repositório: [`site/`](site/) lê o README, as etapas e as trilhas e publica no GitHub Pages a cada merge na `main`. Para rodar local: `npm ci --prefix site` e `npm run dev --prefix site`.
 
 Achou uma fonte melhor ou em português? Abra um PR seguindo o [CONTRIBUTING](CONTRIBUTING.md).
 

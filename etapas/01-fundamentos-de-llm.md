@@ -7,6 +7,8 @@ Visão geral para começar:
 - [Curso de LLM da Hugging Face](https://huggingface.co/learn/llm-course/pt/chapter1/1) 🇧🇷
 - [Deep Dive into LLMs like ChatGPT, de Andrej Karpathy](https://www.youtube.com/watch?v=7xTGNNLPyMI) 🇺🇸
 
+**Trilha de leitura:** [Por dentro do modelo](../trilhas/por-dentro-do-modelo.md), para ir da rede neural ao GPT treinado do zero.
+
 ## Transformers e atenção
 
 A arquitetura por trás de todo LLM atual. Atenção explica por que contexto custa caro e por que embeddings funcionam.
