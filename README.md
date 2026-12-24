@@ -4,7 +4,7 @@
 
 ![Roadmap de Engenharia de IA](roadmap-engenharia-ia.png)
 
-Um caminho para aprender a colocar sistemas de IA em produção, não só a escrever prompt.
+Um caminho para aprender a colocar sistemas de IA em produção.
 
 São 11 etapas, da base de engenharia até produto e arquitetura. Cada etapa tem um arquivo próprio, com tópicos, fontes e um critério para saber se você domina o assunto.
 
