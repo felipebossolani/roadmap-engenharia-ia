@@ -23,7 +23,7 @@ Histórico de conversa, memória de agente e vetores moram em banco. Índice err
 
 - ⭐ [Use The Index, Luke, de Markus Winand](https://use-the-index-luke.com/) 🇺🇸
 - [PostgreSQL Exercises](https://pgexercises.com/) 🇺🇸
-- [Intro to Database Systems, CMU 15-445](https://15445.courses.cs.cmu.edu/) 🇺🇸
+- [Intro to Database Systems, CMU 15-445 (aulas no YouTube)](https://www.youtube.com/playlist?list=PLSE8ODhjZXjYMAgsGH-GtY5rJYZ6zjsd5) 🇺🇸
 - [Otimizando o desempenho de consultas do PostgreSQL, AWS Prescriptive Guidance](https://docs.aws.amazon.com/pt_br/prescriptive-guidance/latest/postgresql-query-tuning/introduction.html) 🇧🇷
 
 **Conecta com:** [03. Bancos vetoriais](03-representacoes.md#bancos-vetoriais) · [05. Memória e estado do agente](05-ferramentas-e-agentes.md#memória-e-estado-do-agente)
