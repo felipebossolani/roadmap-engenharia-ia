@@ -50,6 +50,16 @@ Em vez de pedir JSON e torcer, o servidor bloqueia a cada passo os tokens que vi
 
 **Conecta com:** [08. Servidores de inferência](08-llmops-e-serving.md#servidores-de-inferência) · [08. Modelos abertos e execução local](08-llmops-e-serving.md#modelos-abertos-e-execução-local)
 
+## No projeto
+
+A extração do [Radar de vagas](https://radar-vagas.fbossolani.workers.dev) está quase toda em um arquivo: [`src/extract.ts`](https://github.com/felipebossolani/radar-vagas/blob/etapa-02/src/extract.ts). Código na tag [`etapa-02`](https://github.com/felipebossolani/radar-vagas/tree/etapa-02).
+
+| Tópico | No Radar |
+|---|---|
+| [Prompt e aprendizado em contexto](#prompt-e-aprendizado-em-contexto) | Uma regra por campo, e `unknown` como resposta quando a vaga não diz |
+| [Engenharia de contexto](#engenharia-de-contexto) | Entram só cargo, departamento, local e descrição. O texto da vaga vai entre tags e é tratado como dado, não como instrução |
+| [Saída estruturada e schemas](#saída-estruturada-e-schemas) | JSON Schema no pedido e conferência na volta: tecnologia ou salário que não está no texto da vaga é descartado |
+
 ## Você domina quando
 
 - [ ] Você escreve um prompt com instrução, exemplos e formato de saída, e prova a melhora contra um conjunto fixo de casos.
