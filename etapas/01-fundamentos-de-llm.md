@@ -62,6 +62,16 @@ Alguns modelos pensam antes de responder e gastam tokens nisso. Acertam mais em 
 
 **Conecta com:** [08. Escolha e roteamento de modelo](08-llmops-e-serving.md#escolha-e-roteamento-de-modelo) · [10. Economia de IA](10-produto-e-arquitetura.md#economia-de-ia)
 
+## No projeto
+
+No [Radar de vagas](https://radar-vagas.fbossolani.workers.dev), um modelo lê cada vaga e devolve área, senioridade, tecnologias, salário e modelo de trabalho. As etapas 01 e 02 saíram juntas, na tag [`etapa-02`](https://github.com/felipebossolani/radar-vagas/tree/etapa-02).
+
+| Tópico | No Radar |
+|---|---|
+| [Tokenização](#tokenização) | Tokens de entrada e saída de cada chamada vão para o log: [`src/extract.ts`](https://github.com/felipebossolani/radar-vagas/blob/etapa-02/src/extract.ts) |
+| [Janela de contexto e limites](#janela-de-contexto-e-limites) | Uma vaga por chamada, com a descrição cortada em 8 mil caracteres: com quatro vagas, os modelos grátis estouravam o tempo |
+| [Modelos de raciocínio](#modelos-de-raciocínio) | Raciocínio no nível baixo, porque extrair campos de um texto curto não pede mais que isso: [`src/llm/index.ts`](https://github.com/felipebossolani/radar-vagas/blob/etapa-02/src/llm/index.ts) |
+
 ## Você domina quando
 
 - [ ] Você explica, sem slide, como o prompt vira o próximo token.
